@@ -1,0 +1,9 @@
+1763 texts, 1190 questions, k=5, 50 random permission assignments per row; only questions whose answer the user may read
+user may read  50% | questions   596 | no filter: any forbidden text in top 5 0.935, share 0.404, recall 0.945 | filter after top 5: recall 0.945, nothing but forbidden texts 0.002 | after top 50: recall 0.961 | filter first: recall 0.961
+    readable texts left when filtering after top 5: mean 2.98
+user may read  20% | questions   237 | no filter: any forbidden text in top 5 0.999, share 0.644, recall 0.942 | filter after top 5: recall 0.942, nothing but forbidden texts 0.017 | after top 50: recall 0.977 | filter first: recall 0.977
+    readable texts left when filtering after top 5: mean 1.78
+user may read  10% | questions   117 | no filter: any forbidden text in top 5 1.000, share 0.728, recall 0.941 | filter after top 5: recall 0.941, nothing but forbidden texts 0.035 | after top 50: recall 0.988 | filter first: recall 0.990
+    readable texts left when filtering after top 5: mean 1.36
+user may read   5% | questions    58 | no filter: any forbidden text in top 5 1.000, share 0.767, recall 0.944 | filter after top 5: recall 0.944, nothing but forbidden texts 0.044 | after top 50: recall 0.991 | filter first: recall 0.997
+    readable texts left when filtering after top 5: mean 1.16
