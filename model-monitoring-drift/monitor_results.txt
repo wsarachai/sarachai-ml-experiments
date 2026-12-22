@@ -1,0 +1,4 @@
+normal {}
+capital-gain = 0 {'capital-gain': 0.081}
+40% missing {'marital-status': 0.4}
+undrifted weeks with an alarm: 0 of 100

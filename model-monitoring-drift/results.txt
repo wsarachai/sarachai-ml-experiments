@@ -1,0 +1,39 @@
+scikit-learn 1.9.1 | pandas 3.1.1
+
+== 1. Normal range: distance between the training data and 200 undrifted windows of 5000 rows
+largest distance seen without drift, per column: {'age': 0.033, 'workclass': 0.022, 'education': 0.036, 'education-num': 0.03, 'marital-status': 0.026, 'occupation': 0.039, 'relationship': 0.027, 'race': 0.018, 'sex': 0.017, 'capital-gain': 0.011, 'capital-loss': 0.011, 'hours-per-week': 0.032, 'native-country': 0.019}
+mean prediction range 0.231 0.2487 | prediction minus outcome range -0.01 0.0078
+
+== 2. Five simulated weeks
+0 no change                        acc 0.8638 AUC 0.9191 logloss 0.2947 | mean prediction 0.2408 outcome 0.2436 | columns out of range 0: {}
+1 P(X): more people under 35       acc 0.9094 AUC 0.9357 logloss 0.2101 | mean prediction 0.1518 outcome 0.1500 | columns out of range 7: {'age': 0.343, 'marital-status': 0.18, 'relationship': 0.131}
+2 P(X): more married people        acc 0.8078 AUC 0.8849 logloss 0.3944 | mean prediction 0.3675 outcome 0.3638 | columns out of range 8: {'marital-status': 0.353, 'relationship': 0.344, 'sex': 0.139}
+3 P(y|X): new high earners         acc 0.7290 AUC 0.7795 logloss 0.7685 | mean prediction 0.2408 outcome 0.3868 | columns out of range 0: {}
+   labels changed: 716 of 5000
+4 broken table: capital = 0        acc 0.8306 AUC 0.8817 logloss 0.3651 | mean prediction 0.2128 outcome 0.2436 | columns out of range 2: {'capital-gain': 0.081, 'capital-loss': 0.048}
+5 marital-status 40% missing       acc 0.8582 AUC 0.9106 logloss 0.3138 | mean prediction 0.2150 outcome 0.2436 | columns out of range 1: {'marital-status': 0.4}
+
+== 3. False alarms of p-values when nothing changed
+13 columns, 200 undrifted weeks: at least one p < 0.05 in 0.315; with Holm/Bonferroni 0.025
+a shift of 0.02 standard deviations, n=    1000: p = 0.097
+a shift of 0.02 standard deviations, n=   10000: p = 0.41
+a shift of 0.02 standard deviations, n= 1000000: p = 5.2e-37
+
+== 4. Real change over time: bike rentals, trained on 2011, used in 2012
+rows 2011: 8645 rows 2012: 8734 | mean rentals per hour 143.8 234.7
+MAE on held-out weeks of 2011: 25.3
+ month   pred  actual  ratio    mae  mae_monthly  mae_scaled            top
+     1  60.12  130.56   2.17  71.16        71.16       71.16      temp 0.38
+     2  75.53  149.04   1.97  75.37        27.75       47.59      temp 0.26
+     3 106.17  221.90   2.09 116.54        59.04       33.93      temp 0.46
+     4 146.29  242.65   1.66 100.12        33.73       65.61  humidity 0.32
+     5 191.05  263.26   1.38  78.49        36.44       91.20 feel_temp 0.25
+     6 195.57  281.71   1.44  90.26        34.30       28.76      temp 0.20
+     7 183.33  273.67   1.49  93.21        40.16       37.33   weather 0.14
+     8 189.50  288.31   1.52 102.06        34.20       34.58 feel_temp 0.13
+     9 196.30  303.57   1.55 110.37        39.86       33.94  humidity 0.30
+    10 178.87  280.85   1.57 106.13        40.42       40.50  humidity 0.14
+    11 140.69  212.62   1.51  78.25        44.52       38.20 feel_temp 0.34
+    12 111.83  166.73   1.49  61.30        39.14       29.66   weather 0.21
+2012 overall: MAE stale 90.3 retrained monthly 41.7 stale but rescaled 46.0 | mean actual/predicted 1.65
+distance of whole years 2011 vs 2012: {'weather': 0.017, 'temp': 0.062, 'feel_temp': 0.053, 'humidity': 0.075, 'windspeed': 0.029, 'hour': 0.005, 'weekday': 0.005, 'workingday': 0.002} | rentals: 0.207

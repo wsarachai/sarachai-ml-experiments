@@ -66,6 +66,7 @@ suffix (`xgboost-post/`, `catboost-post/`, `lightgbm-post/`).
 | `feature-engineering-for-trees` | [`feature-engineering-for-trees/`](feature-engineering-for-trees/) | https://sarachai.com/blog/feature-engineering-for-trees |
 | `monotonic-constraints` | [`monotonic-constraints/`](monotonic-constraints/) | https://sarachai.com/blog/monotonic-constraints |
 | `save-and-serve-tree-models` | [`save-and-serve-tree-models/`](save-and-serve-tree-models/) (own `requirements.txt`) | https://sarachai.com/blog/save-and-serve-tree-models |
+| `model-monitoring-drift` | [`model-monitoring-drift/`](model-monitoring-drift/) | https://sarachai.com/blog/model-monitoring-drift |
 
 ## Conventions
 
