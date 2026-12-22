@@ -69,6 +69,7 @@ suffix (`xgboost-post/`, `catboost-post/`, `lightgbm-post/`).
 | `model-monitoring-drift` | [`model-monitoring-drift/`](model-monitoring-drift/) | https://sarachai.com/blog/model-monitoring-drift |
 | `first-thai-rag` | [`first-thai-rag/`](first-thai-rag/) (own `requirements.txt`) | https://sarachai.com/blog/first-thai-rag |
 | `rag-evaluation` | [`rag-evaluation/`](rag-evaluation/) (own `requirements.txt`) | https://sarachai.com/blog/rag-evaluation |
+| `thai-bm25-tokenization` | [`thai-bm25-tokenization/`](thai-bm25-tokenization/) (own `requirements.txt`) | https://sarachai.com/blog/thai-bm25-tokenization |
 
 ## Conventions
 
