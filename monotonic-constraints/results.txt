@@ -1,0 +1,59 @@
+scikit-learn 1.9.1 | xgboost 3.4.1 | lightgbm 4.7.0 | catboost 1.2.10
+
+== 1. Hand example: one tree, x1 constrained to increase
+free [1.0, 5.0, 6.0, 4.0] targets [1.0, 5.0, 6.0, 4.0]
+constrained [1.0, 4.0, 6.0, 4.0] targets [1.0, 5.0, 6.0, 4.0]
+
+== 2. True effect is increasing, noisy data: RMSE against the noise-free truth, mean of 10 seeds
+n=   100 free 0.4675 constrained 0.4458 change -4.6% better 8/10
+n=   300 free 0.4590 constrained 0.4038 change -12.0% better 10/10
+n=  1000 free 0.4486 constrained 0.3629 change -19.1% better 10/10
+n= 10000 free 0.1894 constrained 0.1728 change -8.7% better 10/10
+
+== 3. California housing (RMSE, 100,000 USD)
+free                               0.4727
+MedInc up                          0.4843 diff +0.0116 sd 0.0058 better 1/15
+MedInc down (wrong)                0.4880 diff +0.0152 sd 0.0075 better 0/15
+HouseAge up (a guess)              0.4739 diff +0.0012 sd 0.0025 better 3/15
+location apart from the rest       0.4944 diff +0.0217 sd 0.0053 better 0/15
+no interactions at all             0.5929 diff +0.1202 sd 0.0073 better 0/15
+free         rows with a wrong-way step 1.000, median largest fall 0.0738, max 0.9764
+average curve of the free model: wrong-way steps 9 of 49
+constrained  rows with a wrong-way step 0.000, median largest fall 0.0000, max 0.0000
+TEST free 0.4654 constrained 0.4839
+figure row (90th percentile of falls): {'MedInc': 1.53, 'HouseAge': 23.0, 'AveRooms': 3.3, 'AveBedrms': 1.02, 'Population': 2048.0, 'AveOccup': 3.41, 'Latitude': 33.96, 'Longitude': -118.28} largest fall 0.1863
+
+-- interaction: is the shape of the MedInc curve the same for every row?
+free             spread of (curve minus its first point) across rows, at the last grid point: 0.314849
+location apart   spread of (curve minus its first point) across rows, at the last grid point: 0.000000
+
+== 4. The same constraint in the other libraries
+XGBoost      free         test RMSE 0.4626 | rows with a wrong-way step 1.000, median largest fall 0.3512, max 3.0155
+XGBoost      constrained  test RMSE 0.4918 | rows with a wrong-way step 0.000, median largest fall 0.0000, max 0.0000
+LightGBM     free         test RMSE 0.4635 | rows with a wrong-way step 0.999, median largest fall 0.0782, max 0.7225
+LightGBM     constrained  test RMSE 0.4821 | rows with a wrong-way step 0.000, median largest fall 0.0000, max 0.0000
+CatBoost     free         test RMSE 0.4580 | rows with a wrong-way step 1.000, median largest fall 0.0970, max 1.1672
+CatBoost     constrained  test RMSE 0.4555 | rows with a wrong-way step 0.000, median largest fall 0.0000, max 0.0000
+RandomForest free         test RMSE 0.4956 | rows with a wrong-way step 1.000, median largest fall 0.0601, max 0.4467
+RandomForest constrained  test RMSE 0.5906 | rows with a wrong-way step 0.000, median largest fall 0.0000, max 0.0000
+
+== 4b. Why does a correct constraint cost accuracy here? (paired CV)
+HistGB without MedInc at all        0.4877
+HistGB MedInc down: average prediction at first/last grid point [2.0747, 2.0678] | free [1.3698, 4.2625] | up [1.3621, 4.4115]
+HistGB max_iter=  100 free 0.4727 up 0.4843 diff +0.0116 better 1/15
+HistGB max_iter=  300 free 0.4634 up 0.4822 diff +0.0189 better 0/15
+HistGB max_iter= 1000 free 0.4634 up 0.4822 diff +0.0189 better 0/15
+LightGBM free          0.4704
+LightGBM basic         0.4832 diff +0.0128 better 0/15 | test 0.4821 | rows with a wrong-way step 0.000, median largest fall 0.0000, max 0.0000
+LightGBM intermediate  0.4814 diff +0.0110 better 0/15 | test 0.4720 | rows with a wrong-way step 0.000, median largest fall 0.0000, max 0.0000
+LightGBM advanced      0.4814 diff +0.0110 better 0/15 | test 0.4774 | rows with a wrong-way step 0.000, median largest fall 0.0000, max 0.0000
+CatBoost free 0.4583 up 0.4599 diff +0.0016 better 5/15
+
+== 5. Adult: age is not monotone, and a duplicate column gets around the constraint (AUC)
+free                               0.9277
+education-num up                   0.9278 diff +0.00009 better 9/15
+education-num, hours up            0.9280 diff +0.00024 better 9/15
+age up (wrong)                     0.9275 diff -0.00026 better 6/15
+share >50K by age: {Interval(16, 25, closed='right'): 0.019, Interval(25, 35, closed='right'): 0.184, Interval(35, 45, closed='right'): 0.347, Interval(45, 55, closed='right'): 0.391, Interval(55, 65, closed='right'): 0.317, Interval(65, 90, closed='right'): 0.194}
+both education columns     AUC 0.9278 | rows with a wrong-way step 1.000, median largest fall 0.0170, max 0.1942
+education-num only         AUC 0.9282 | rows with a wrong-way step 0.000, median largest fall 0.0000, max 0.0000
