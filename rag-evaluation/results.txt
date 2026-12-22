@@ -1,0 +1,36 @@
+== 1. Hand example
+ndcg: 0.6697 | ranks 1, 3, none: MRR 0.4444
+
+== 2. The site's own 56 questions, before and after the change
+before recall@6 0.9107 95% [0.821 0.982] | hit@1 0.75 | MRR@6 0.8042
+after recall@6 0.9464 95% [0.875 1.   ] | hit@1 0.75 | MRR@6 0.8137
+   semantic 28 recall@6 after 0.893 hit@1 after 0.571
+   mixed 16 recall@6 after 1.0 hit@1 after 0.938
+   exact 12 recall@6 after 1.0 hit@1 after 0.917
+better: 2 worse: 0 | difference and p: [0.0357, 0.4979]
+
+== 3. Two systems on 1,190 questions, 1763 texts
+e5-small      recall@1 0.8168 recall@5 0.9454 [0.932 0.958] MRR@10 0.8718
+3 characters  recall@1 0.8176 recall@5 0.9647 [0.954 0.975] MRR@10 0.8824
+recall@5: only 3 characters 43 only e5 20 | difference and p: [0.0193, 0.0044]
+recall@1 difference and p: [0.0008, 1.0]
+95% interval of the difference: questions [0.0059, 0.0328] | whole articles [0.005, 0.0329]
+
+== 4. What a smaller question set would have said (2,000 random sets of each size)
+n=  10 3 characters ahead 0.261 tie 0.612 e5 ahead 0.127 | e5 recall@5 in 95% of sets 0.800-1.000 | p<0.05 in 0.00
+n=  20 3 characters ahead 0.425 tie 0.416 e5 ahead 0.159 | e5 recall@5 in 95% of sets 0.850-1.000 | p<0.05 in 0.00
+n=  50 3 characters ahead 0.616 tie 0.214 e5 ahead 0.170 | e5 recall@5 in 95% of sets 0.880-1.000 | p<0.05 in 0.00
+n= 100 3 characters ahead 0.760 tie 0.126 e5 ahead 0.114 | e5 recall@5 in 95% of sets 0.900-0.980 | p<0.05 in 0.04
+n= 200 3 characters ahead 0.875 tie 0.058 e5 ahead 0.067 | e5 recall@5 in 95% of sets 0.915-0.970 | p<0.05 in 0.10
+n= 500 3 characters ahead 0.993 tie 0.005 e5 ahead 0.002 | e5 recall@5 in 95% of sets 0.930-0.960 | p<0.05 in 0.37
+
+== 5. Questions that repeat the passage's wording, and questions that don't
+share of the question's 3-character groups found in the passage, thirds split at [0.613, 0.746]
+least shared  n=397 e5 recall@1 0.743 @5 0.919 | 3 characters @1 0.685 @5 0.917
+     recall@1, 3 characters minus e5, and p: [-0.0579, 0.047]
+middle        n=396 e5 recall@1 0.854 @5 0.952 | 3 characters @1 0.854 @5 0.985
+     recall@1, 3 characters minus e5, and p: [0.0, 1.0]
+most shared   n=397 e5 recall@1 0.854 @5 0.965 | 3 characters @1 0.914 @5 0.992
+     recall@1, 3 characters minus e5, and p: [0.0605, 0.0013]
+  example: ยังมีเวลาเหลือเท่าไรตอนที่ทีมบรอนคอสทำการอินเตอร์เซป ซึ่งทำให้การแข่งขันชิงแชมป์เอเอฟซีถึงบทสรุป 0.55
+  example: โธมัส เดวิส ทำให้ฝ่ายตรงข้ามฟัมเบิลไปกี่ครั้ง  0.91

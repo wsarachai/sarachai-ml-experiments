@@ -68,6 +68,7 @@ suffix (`xgboost-post/`, `catboost-post/`, `lightgbm-post/`).
 | `save-and-serve-tree-models` | [`save-and-serve-tree-models/`](save-and-serve-tree-models/) (own `requirements.txt`) | https://sarachai.com/blog/save-and-serve-tree-models |
 | `model-monitoring-drift` | [`model-monitoring-drift/`](model-monitoring-drift/) | https://sarachai.com/blog/model-monitoring-drift |
 | `first-thai-rag` | [`first-thai-rag/`](first-thai-rag/) (own `requirements.txt`) | https://sarachai.com/blog/first-thai-rag |
+| `rag-evaluation` | [`rag-evaluation/`](rag-evaluation/) (own `requirements.txt`) | https://sarachai.com/blog/rag-evaluation |
 
 ## Conventions
 
