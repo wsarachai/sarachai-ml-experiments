@@ -1,0 +1,42 @@
+scikit-learn 1.9.1 | skops 0.16.0 | skl2onnx 1.21.0 | onnxruntime 1.32.0 | xgboost 3.4.1 | lightgbm 4.7.0
+
+== 1. Same environment, three formats
+skops asks about: ['functools.partial', 'sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor', 'sklearn.utils.validation.check_array']
+joblib      412 KB  load 7.6 ms  max difference 0.0
+pkl         399 KB  load 0.9 ms  max difference 0.0
+skops      1128 KB  load 28.1 ms  max difference 0.0
+
+== 2. A pickle runs code while loading
+joblib.load returns None
+
+== 3. Model saved without its preparation
+encoder of the training data:  accuracy 0.8739 AUC 0.9296
+encoder refitted on batches of    1: accuracy 0.8430 (correct encoder 0.8970), decisions changed 0.128, error raised: none
+encoder refitted on batches of   10: accuracy 0.8710 (correct encoder 0.8970), decisions changed 0.090, error raised: none
+encoder refitted on batches of  100: accuracy 0.8740 (correct encoder 0.8970), decisions changed 0.071, error raised: none
+encoder refitted on batches of 1000: accuracy 0.8660 (correct encoder 0.8970), decisions changed 0.069, error raised: none
+
+== 4. One JSON request
+request {'age': 54, 'workclass': 'Private', 'education': 'HS-grad', 'education-num': 9, 'marital-status': 'Married-civ-spouse', 'occupation': 'Other-service', 'relationship': 'Wife', 'race': 'Black', 'sex': 'Female', 'capital-gain': 0, 'capital-loss': 0, 'hours-per-week': 40, 'native-country': 'United-States'} expected 0.163404
+without fnlwgt -> 0.1634036721293311
+text columns as they arrive -> 0.163404
+1000 requests one by one, text as it arrives: max difference -> 0.0
+1000 requests one by one, astype(training dtypes): max difference -> 0.0
+unknown education 'PhD', text -> 0.17848
+unknown education 'PhD', astype -> 0.17848
+same with education missing -> 0.17848
+columns in another order: max difference -> 0.0
+one prediction takes 4.7 ms; 1000 rows together 7.5 ms
+
+== 5. XGBoost and LightGBM native files
+XGBoost ubj: 402 KB, max difference 0.0
+XGBoost json: 479 KB, max difference 0.0
+LightGBM txt: 335 KB, max difference 0.00e+00
+
+== 6. ONNX
+Adult pipeline with native categories -> fails: InvalidInputTypeException Operator SklearnHistGradientBoostingClassifier (type: SklearnHistGradientBoostingClassifier) got an input variable with a wrong type <class 'skl2onnx.common.data_types.StringTensorType'>. Only [<class 'skl2onnx.common.data_types.BooleanTensorType'>, <class 'sk
+numeric model: 218 KB (joblib 370 KB), rows 4128, max difference 0.658429, rows above 1e-5: 838
+same rows rounded to float32 inside scikit-learn: max difference 0.658429, rows above 1e-5: 838
+test RMSE: scikit-learn 0.4654, ONNX 0.4682
+trained on float32: max difference 0.000002, rows above 1e-5: 0, test RMSE 0.4654
+one row: scikit-learn 1.1 ms, onnxruntime 0.021 ms

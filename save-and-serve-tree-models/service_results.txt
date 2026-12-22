@@ -1,0 +1,4 @@
+good row        200 {'probability': 0.1634036721293311} expected 0.1634036721293311
+unknown value   422 {'detail': {'missing': [], 'unknown_value': ['occupation']}}
+missing column  422 {'detail': {'missing': ['age'], 'unknown_value': []}}
+missing value   200 {'probability': 0.24712580262080336}

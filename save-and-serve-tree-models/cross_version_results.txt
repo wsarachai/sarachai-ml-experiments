@@ -1,0 +1,4 @@
+old -> scikit-learn 1.9.1 via joblib: load fails: ModuleNotFoundError: No module named '_loss' | warnings ['InconsistentVersionWarning']
+old -> scikit-learn 1.9.1 via skops: load fails: ModuleNotFoundError: No module named '_loss' | warnings ['InconsistentVersionWarning']
+new -> scikit-learn 1.7.2 via joblib: predicts, max difference 0.00e+00 | warnings ['InconsistentVersionWarning']
+new -> scikit-learn 1.7.2 via skops: predicts, max difference 0.00e+00 | warnings ['InconsistentVersionWarning']
