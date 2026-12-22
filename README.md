@@ -63,6 +63,7 @@ suffix (`xgboost-post/`, `catboost-post/`, `lightgbm-post/`).
 | `regression-metrics` | [`regression-metrics/`](regression-metrics/) | https://sarachai.com/blog/regression-metrics |
 | `classification-metrics` | [`classification-metrics/`](classification-metrics/) | https://sarachai.com/blog/classification-metrics |
 | `first-tabular-model` | [`first-tabular-model/`](first-tabular-model/) | https://sarachai.com/blog/first-tabular-model |
+| `feature-engineering-for-trees` | [`feature-engineering-for-trees/`](feature-engineering-for-trees/) | https://sarachai.com/blog/feature-engineering-for-trees |
 
 ## Conventions
 

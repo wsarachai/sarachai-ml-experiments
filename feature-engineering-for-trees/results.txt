@@ -1,0 +1,67 @@
+scikit-learn 1.9.1 | pandas 3.1.1
+
+== 1. y depends on a ratio: raw columns vs ratio column (R2 on 5000 new rows, mean of 5 seeds)
+n=   200 {'raw': 0.8761, 'ratio': 0.8944}
+n=  1000 {'raw': 0.9659, 'ratio': 0.9667}
+n=  5000 {'raw': 0.975, 'ratio': 0.9753}
+n= 20000 {'raw': 0.9762, 'ratio': 0.9765}
+
+== 2. California housing, RMSE in units of 100,000 USD
+rows 20640 train 16512 test 4128
+original 8 columns           mean 0.4727 sd 0.0106
++ log                        mean 0.4727  diff +0.0000 sd 0.0000  better 0/15
++ income band                mean 0.4728  diff +0.0001 sd 0.0016  better 8/15
++ ratios                     mean 0.4691  diff -0.0036 sd 0.0034  better 13/15
++ rotated coordinates        mean 0.4566  diff -0.0161 sd 0.0036  better 15/15
++ distance to LA/SF          mean 0.4658  diff -0.0069 sd 0.0024  better 15/15
++ all of the above           mean 0.4503  diff -0.0224 sd 0.0052  better 15/15
+
+== 3. Mean price of the map cell: three ways to compute it
+cells 1417 | cells with 1 row 647 | median rows per cell 2.0
+A whole training set, before CV mean 0.4300  diff -0.0427 sd 0.0092  better 15/15
+B in pipeline, no cross fitting mean 0.4842  diff +0.0115 sd 0.0076  better 1/15
+C TargetEncoder in pipeline  mean 0.4535  diff -0.0193 sd 0.0061  better 15/15
+A on rows never seen (test set): RMSE 0.4634 vs its CV 0.43
+C on the same test set: RMSE 0.442 vs its CV 0.4535
+HistGradientBoosting has feature_importances_: False
+
+== 4. Drop one added group at a time from the full set
+full 16 columns 0.4503
+without log                  mean 0.4503  diff +0.0000 sd 0.0000  better 0/15
+without income band          mean 0.4499  diff -0.0003 sd 0.0012  better 7/15
+without ratios               mean 0.4556  diff +0.0053 sd 0.0029  better 0/15
+without rotated              mean 0.4617  diff +0.0114 sd 0.0041  better 0/15
+without near_city            mean 0.4532  diff +0.0029 sd 0.0022  better 1/15
+ratios+rotated+city vs full  mean 0.4499  diff -0.0003 sd 0.0012  better 7/15
+
+== 5. Permutation importance on a validation split, with one pure-noise column as reference
+MedInc             0.3762 +/- 0.0035
+lat_plus_lon       0.3180 +/- 0.0074
+near_city          0.1503 +/- 0.0053
+Latitude           0.1453 +/- 0.0052
+rooms_per_person   0.0771 +/- 0.0029
+lat_minus_lon      0.0588 +/- 0.0019
+AveOccup           0.0539 +/- 0.0028
+Longitude          0.0399 +/- 0.0020
+HouseAge           0.0343 +/- 0.0033
+bedroom_share      0.0179 +/- 0.0015
+AveRooms           0.0093 +/- 0.0009
+Population         0.0070 +/- 0.0010
+AveBedrms          0.0023 +/- 0.0004
+noise              0.0001 +/- 0.0005
+log_income         0.0000 +/- 0.0000
+log_pop            0.0000 +/- 0.0000
+income_band        -0.0000 +/- 0.0000
+
+== 6. Adult, AUC (higher is better)
+cross levels 102
+original 13 columns          mean 0.9277 sd 0.0044
++ net capital                mean 0.9277  diff -0.00001 sd 0.00002  better 3/15
++ education x marital        mean 0.9266  diff -0.00116 sd 0.00082  better 2/15
++ hours band                 mean 0.9277  diff +0.00000 sd 0.00000  better 0/15
+
+== 7. Test set, opened once
+final candidate (keep + cell) mean 0.4415  diff -0.0312 sd 0.0075  better 15/15
+original                     test RMSE 0.4654
+ratios+rotated+city          test RMSE 0.4438
+ratios+rotated+city+cell     test RMSE 0.4398
