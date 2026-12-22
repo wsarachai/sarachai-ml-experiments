@@ -62,6 +62,7 @@ suffix (`xgboost-post/`, `catboost-post/`, `lightgbm-post/`).
 | `cross-validation` | [`cross-validation/`](cross-validation/) | https://sarachai.com/blog/cross-validation |
 | `regression-metrics` | [`regression-metrics/`](regression-metrics/) | https://sarachai.com/blog/regression-metrics |
 | `classification-metrics` | [`classification-metrics/`](classification-metrics/) | https://sarachai.com/blog/classification-metrics |
+| `first-tabular-model` | [`first-tabular-model/`](first-tabular-model/) | https://sarachai.com/blog/first-tabular-model |
 
 ## Conventions
 

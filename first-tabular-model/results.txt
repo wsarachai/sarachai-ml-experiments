@@ -1,0 +1,33 @@
+scikit-learn 1.9.1 | pandas 3.1.1
+rows, columns: (48842, 14) | positive share: 0.2393
+dtypes: {'category': 8, 'int64': 6}
+missing: {'workclass': 2799, 'occupation': 2809, 'native-country': 857}
+train/test: 39073 9769 | positive: 0.2393 0.2393
+CV baseline accuracy mean 0.7607 sd 0.0000 folds [0.7607, 0.7607, 0.7607, 0.7608, 0.7607] train 0.7607
+CV baseline roc_auc  mean 0.5000 sd 0.0000 folds [0.5, 0.5, 0.5, 0.5, 0.5] train 0.5000
+CV model    accuracy mean 0.8720 sd 0.0051 folds [0.8774, 0.8773, 0.8691, 0.8704, 0.8659] train 0.8851
+CV model    roc_auc  mean 0.9280 sd 0.0032 folds [0.9299, 0.9319, 0.9279, 0.9269, 0.9234] train 0.9463
+OOF tn fp fn tp: 27990 1734 3267 6082 | accuracy 0.872 precision 0.7781 recall 0.6506
+OOF recall by education:
+              positives  found  recall  share_positive
+education                                             
+Bachelors          2661   2160   0.812           0.415
+HS-grad            2022    731   0.362           0.159
+Some-college       1627    895   0.550           0.188
+Masters            1158    989   0.854           0.541
+Prof-school         489    455   0.930           0.734
+Assoc-voc           413    235   0.569           0.252
+Doctorate           350    314   0.897           0.722
+Assoc-acdm          337    226   0.671           0.264
+10th                 70     19   0.271           0.063
+11th                 70     22   0.314           0.048
+7th-8th              49     12   0.245           0.065
+12th                 40      8   0.200           0.076
+9th                  37      8   0.216           0.061
+5th-6th              19      6   0.316           0.048
+1st-4th               6      1   0.167           0.029
+Preschool             1      1   1.000           0.014
+trees: 90
+TEST accuracy 0.876 baseline 0.7607 roc_auc 0.9297
+TEST tn fp fn tp: 7022 409 802 1536 | precision 0.7897 recall 0.657
+one row: {'age': 54, 'workclass': 'Private', 'fnlwgt': 115602, 'education': 'HS-grad', 'education-num': 9, 'marital-status': 'Married-civ-spouse', 'occupation': 'Other-service', 'relationship': 'Wife', 'race': 'Black', 'sex': 'Female', 'capital-gain': 0, 'capital-loss': 0, 'hours-per-week': 40, 'native-country': 'United-States'} | P(>50K) 0.1634 | truth 0
