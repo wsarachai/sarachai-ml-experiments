@@ -1,0 +1,43 @@
+48 documents (mean 3690 characters) + 1523 other texts, 1190 questions, budget 1600 characters
+sentence length: median 124 | pieces between spaces: median 13
+chars-200          chunks   8530 own  912 mean   194 | starts inside a word 0.781 | answer kept whole 0.919 | BM25 0.774 [0.75  0.798] | e5 (own documents only) 0.836
+chars-400          chunks   4648 own  471 mean   376 | starts inside a word 0.799 | answer kept whole 0.962 | BM25 0.867 [0.848 0.887] | e5 (own documents only) 0.887
+chars-800          chunks   2736 own  251 mean   706 | starts inside a word 0.813 | answer kept whole 0.982 | BM25 0.899 [0.882 0.916] | e5 (own documents only) 0.876
+chars-1600         chunks   1861 own  139 mean  1274 | starts inside a word 0.791 | answer kept whole 0.994 | BM25 0.870 [0.85  0.888] | e5 (own documents only) 0.758
+words-200          chunks   8601 own  920 mean   193 | starts inside a word 0.000 | answer kept whole 0.947 | BM25 0.813 [0.792 0.835]
+words-400          chunks   4658 own  471 mean   376 | starts inside a word 0.000 | answer kept whole 0.978 | BM25 0.875 [0.855 0.893] | e5 (own documents only) 0.904
+words-800          chunks   2736 own  251 mean   706 | starts inside a word 0.000 | answer kept whole 0.987 | BM25 0.899 [0.882 0.916]
+words-1600         chunks   1861 own  139 mean  1274 | starts inside a word 0.000 | answer kept whole 0.995 | BM25 0.867 [0.848 0.887]
+phrases-200        chunks   9217 own 1015 mean   174 | starts inside a word 0.000 | answer kept whole 0.968 | BM25 0.776 [0.753 0.8  ]
+phrases-400        chunks   4773 own  492 mean   360 | starts inside a word 0.000 | answer kept whole 0.988 | BM25 0.877 [0.858 0.896]
+phrases-800        chunks   2749 own  255 mean   695 | starts inside a word 0.000 | answer kept whole 0.995 | BM25 0.897 [0.879 0.913]
+phrases-1600       chunks   1861 own  139 mean  1274 | starts inside a word 0.000 | answer kept whole 0.999 | BM25 0.866 [0.847 0.886]
+sentences-200      chunks   8545 own 1030 mean   172 | starts inside a word 0.000 | answer kept whole 0.998 | BM25 0.891 [0.872 0.908] | e5 (own documents only) 0.949
+sentences-400      chunks   5130 own  564 mean   314 | starts inside a word 0.000 | answer kept whole 0.998 | BM25 0.918 [0.903 0.934] | e5 (own documents only) 0.946
+sentences-800      chunks   2839 own  266 mean   666 | starts inside a word 0.000 | answer kept whole 1.000 | BM25 0.919 [0.903 0.934] | e5 (own documents only) 0.895
+sentences-1600     chunks   1866 own  141 mean  1256 | starts inside a word 0.000 | answer kept whole 1.000 | BM25 0.878 [0.86  0.897] | e5 (own documents only) 0.767
+words-400-80       chunks   5250 own  569 mean   382 | starts inside a word 0.000 | answer kept whole 0.999 | BM25 0.918 [0.902 0.933] | e5 (own documents only) 0.934
+words-800-160      chunks   2893 own  287 mean   748 | starts inside a word 0.000 | answer kept whole 1.000 | BM25 0.924 [0.908 0.939]
+sentences-400-80   chunks   5255 own  581 mean   314 | starts inside a word 0.000 | answer kept whole 0.998 | BM25 0.918 [0.903 0.934]
+sentences-800-160  chunks   2912 own  290 mean   674 | starts inside a word 0.000 | answer kept whole 1.000 | BM25 0.923 [0.908 0.938]
+paragraph          chunks   1763 own  240 mean   738 | starts inside a word 0.000 | answer kept whole 1.000 | BM25 0.942 [0.929 0.955] | e5 (own documents only) 0.916
+
+== with the document's first sentence added to the index text
+sentences-200 BM25 0.903 difference, p [0.0126, 0.0266]
+sentences-200 e5 0.914 difference, p [-0.0345, 0.0001]
+sentences-400 BM25 0.92 difference, p [0.0017, 0.8585]
+sentences-400 e5 0.914 difference, p [-0.0319, 0.0001]
+sentences-800 BM25 0.918 difference, p [-0.0017, 0.826]
+sentences-800 e5 0.866 difference, p [-0.0294, 0.001]
+
+== pairs: second minus first, p
+  chars-400 -> words-400: BM25 [0.0076, 0.2935] e5 [0.0176, 0.0201]
+  chars-400 -> sentences-400: BM25 [0.0513, 0.0002] e5 [0.0597, 0.0001]
+  words-400 -> sentences-400: BM25 [0.0437, 0.0001] e5 [0.042, 0.0002]
+  words-400 -> words-400-80: BM25 [0.0429, 0.0002] e5 [0.0294, 0.0013]
+  sentences-400 -> sentences-400-80: BM25 [0.0, 1.0] e5 -
+  chars-800 -> sentences-800: BM25 [0.0202, 0.015] e5 [0.0193, 0.0881]
+  sentences-200 -> sentences-800: BM25 [0.0286, 0.0036] e5 [-0.0538, 0.0001]
+  sentences-800 -> paragraph: BM25 [0.0227, 0.0019] e5 [0.021, 0.032]
+  sentences-400 -> sentences-800: BM25 [0.0008, 1.0] e5 [-0.0513, 0.0001]
+  sentences-800 -> sentences-1600: BM25 [-0.0412, 0.0001] e5 [-0.1277, 0.0001]
