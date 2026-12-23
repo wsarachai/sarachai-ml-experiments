@@ -78,6 +78,7 @@ suffix (`xgboost-post/`, `catboost-post/`, `lightgbm-post/`).
 | `lstm-gates` | [`lstm-gates/`](lstm-gates/) (own `requirements.txt`) | https://sarachai.com/blog/lstm-gates |
 | `lstm-vs-gru` | [`lstm-vs-gru/`](lstm-vs-gru/) (own `requirements.txt`) | https://sarachai.com/blog/lstm-vs-gru |
 | `thai-word-segmentation-bilstm` | [`thai-word-segmentation-bilstm/`](thai-word-segmentation-bilstm/) (own `requirements.txt`) | https://sarachai.com/blog/thai-word-segmentation-bilstm |
+| `lstm-vs-transformer` | [`lstm-vs-transformer/`](lstm-vs-transformer/) (own `requirements.txt`) | https://sarachai.com/blog/lstm-vs-transformer |
 
 ## Conventions
 

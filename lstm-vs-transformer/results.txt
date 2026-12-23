@@ -1,0 +1,64 @@
+learning rate, mean validation macro F1 of 2 seeds: lstm 0.0005: 0.524, 0.001: 0.529, 0.002: 0.549 -> 0.002; lstm-mean 0.0005: 0.508, 0.001: 0.528, 0.002: 0.539 -> 0.002; transformer 0.0005: 0.532, 0.001: 0.544, 0.002: 0.550 -> 0.002
+--- 1000 training texts (same 2676 test texts)
+TF-IDF             macro F1 0.390 | accuracy 0.630
+lstm               macro F1 mean 0.386 sd 0.016 range 0.354-0.403 | accuracy mean 0.546 sd 0.012 | 10 seeds, best epochs [18, 14, 22, 26, 32, 13, 12, 29, 16, 15]
+lstm-mean          macro F1 mean 0.394 sd 0.010 range 0.379-0.407 | accuracy mean 0.570 sd 0.012 | 10 seeds, best epochs [13, 10, 10, 23, 26, 28, 12, 9, 19, 35]
+transformer        macro F1 mean 0.411 sd 0.011 range 0.392-0.423 | accuracy mean 0.556 sd 0.017 | 10 seeds, best epochs [11, 9, 17, 6, 19, 19, 10, 8, 16, 18]
+  F1 per label ['pos', 'neu', 'neg', 'q']: TF-IDF [0.266, 0.736, 0.557, 0.0]; lstm [0.326, 0.654, 0.478, 0.086]; lstm-mean [0.337, 0.669, 0.52, 0.048]; transformer [0.344, 0.65, 0.531, 0.118]
+  transformer - TF-IDF macro F1: +0.0209, test texts and seeds resampled: [-0.0008, +0.0413]
+  transformer - lstm macro F1: +0.0247 [+0.0117, +0.0377], one run wins in 92% of pairs
+  transformer - lstm accuracy: +0.0102 [-0.0039, +0.0244], one run wins in 61% of pairs
+  transformer - lstm macro F1, test texts and seeds resampled: [+0.0057, +0.0463]
+  transformer - lstm-mean macro F1: +0.0169 [+0.0075, +0.0264], one run wins in 87% of pairs
+  transformer - lstm-mean accuracy: -0.0133 [-0.0274, +0.0008], one run wins in 29% of pairs
+  transformer - lstm-mean macro F1, test texts and seeds resampled: [-0.0018, +0.0357]
+  lstm-mean - lstm macro F1: +0.0078 [-0.0049, +0.0205], one run wins in 64% of pairs
+  lstm-mean - lstm accuracy: +0.0235 [+0.0121, +0.0350], one run wins in 92% of pairs
+  lstm-mean - lstm macro F1, test texts and seeds resampled: [-0.0115, +0.0288]
+--- 4000 training texts (same 2676 test texts)
+TF-IDF             macro F1 0.472 | accuracy 0.677
+lstm               macro F1 mean 0.451 sd 0.012 range 0.436-0.472 | accuracy mean 0.605 sd 0.013 | 10 seeds, best epochs [15, 6, 7, 6, 5, 5, 13, 4, 8, 6]
+lstm-mean          macro F1 mean 0.450 sd 0.015 range 0.422-0.474 | accuracy mean 0.613 sd 0.013 | 10 seeds, best epochs [16, 8, 10, 11, 7, 6, 7, 9, 6, 9]
+transformer        macro F1 mean 0.470 sd 0.022 range 0.425-0.492 | accuracy mean 0.606 sd 0.019 | 10 seeds, best epochs [4, 5, 5, 5, 8, 8, 5, 4, 5, 12]
+  F1 per label ['pos', 'neu', 'neg', 'q']: TF-IDF [0.385, 0.763, 0.645, 0.095]; lstm [0.364, 0.7, 0.578, 0.162]; lstm-mean [0.404, 0.701, 0.582, 0.114]; transformer [0.416, 0.689, 0.587, 0.186]
+  transformer - TF-IDF macro F1: -0.0024, test texts and seeds resampled: [-0.0284, +0.0242]
+  transformer - lstm macro F1: +0.0185 [+0.0015, +0.0355], one run wins in 78% of pairs
+  transformer - lstm accuracy: +0.0012 [-0.0144, +0.0168], one run wins in 50% of pairs
+  transformer - lstm macro F1, test texts and seeds resampled: [-0.0076, +0.0437]
+  transformer - lstm-mean macro F1: +0.0194 [+0.0016, +0.0372], one run wins in 79% of pairs
+  transformer - lstm-mean accuracy: -0.0068 [-0.0223, +0.0087], one run wins in 33% of pairs
+  transformer - lstm-mean macro F1, test texts and seeds resampled: [-0.0030, +0.0426]
+  lstm-mean - lstm macro F1: -0.0008 [-0.0138, +0.0121], one run wins in 51% of pairs
+  lstm-mean - lstm accuracy: +0.0080 [-0.0045, +0.0204], one run wins in 68% of pairs
+  lstm-mean - lstm macro F1, test texts and seeds resampled: [-0.0250, +0.0237]
+--- 21388 training texts (same 2676 test texts)
+TF-IDF             macro F1 0.543 | accuracy 0.713
+lstm               macro F1 mean 0.525 sd 0.022 range 0.485-0.554 | accuracy mean 0.680 sd 0.012 | 10 seeds, best epochs [4, 8, 3, 6, 6, 2, 4, 2, 7, 3]
+lstm-mean          macro F1 mean 0.539 sd 0.016 range 0.509-0.566 | accuracy mean 0.680 sd 0.011 | 10 seeds, best epochs [7, 8, 3, 5, 6, 4, 5, 2, 5, 7]
+transformer        macro F1 mean 0.537 sd 0.018 range 0.511-0.569 | accuracy mean 0.681 sd 0.010 | 10 seeds, best epochs [5, 2, 5, 3, 3, 5, 3, 4, 4, 3]
+transformer-nopos  macro F1 mean 0.536 sd 0.023 range 0.506-0.568 | accuracy mean 0.664 sd 0.009 | 5 seeds, best epochs [6, 8, 5, 5, 2]
+  F1 per label ['pos', 'neu', 'neg', 'q']: TF-IDF [0.495, 0.782, 0.703, 0.192]; lstm [0.46, 0.753, 0.679, 0.208]; lstm-mean [0.481, 0.749, 0.678, 0.249]; transformer [0.45, 0.752, 0.686, 0.261]; transformer-nopos [0.431, 0.735, 0.673, 0.306]
+  transformer - TF-IDF macro F1: -0.0056, test texts and seeds resampled: [-0.0396, +0.0291]
+  transformer - lstm macro F1: +0.0119 [-0.0071, +0.0308], one run wins in 67% of pairs
+  transformer - lstm accuracy: +0.0016 [-0.0089, +0.0121], one run wins in 54% of pairs
+  transformer - lstm macro F1, test texts and seeds resampled: [-0.0141, +0.0380]
+  transformer - lstm-mean macro F1: -0.0020 [-0.0179, +0.0140], one run wins in 47% of pairs
+  transformer - lstm-mean accuracy: +0.0018 [-0.0084, +0.0119], one run wins in 56% of pairs
+  transformer - lstm-mean macro F1, test texts and seeds resampled: [-0.0270, +0.0231]
+  lstm-mean - lstm macro F1: +0.0138 [-0.0042, +0.0319], one run wins in 67% of pairs
+  lstm-mean - lstm accuracy: -0.0001 [-0.0110, +0.0107], one run wins in 49% of pairs
+  lstm-mean - lstm macro F1, test texts and seeds resampled: [-0.0112, +0.0381]
+  transformer-nopos - transformer macro F1: -0.0009 [-0.0288, +0.0269], one run wins in 46% of pairs
+  transformer-nopos - transformer accuracy: -0.0171 [-0.0285, -0.0056], one run wins in 8% of pairs
+  transformer-nopos - transformer macro F1, test texts and seeds resampled: [-0.0289, +0.0303]
+--- recall the first of 8 symbols after k distractors, 2000 updates, solved = accuracy above 0.99
+  transformer k= 20 solved 10/10 | [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  transformer k= 40 solved 10/10 | [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  transformer k= 80 solved 10/10 | [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+--- seconds per training step, 32 texts, CPU with 4 threads: median of 12 steps in each round, then the range over rounds
+    25 tokens: lstm 0.004, transformer 0.011 | transformer / lstm 3.1-3.4 (3 rounds)
+    50 tokens: lstm 0.006, transformer 0.021 | transformer / lstm 3.4-4.1 (3 rounds)
+   100 tokens: lstm 0.012, transformer 0.042 | transformer / lstm 3.3-3.4 (3 rounds)
+   200 tokens: lstm 0.026, transformer 0.098 | transformer / lstm 3.7-3.7 (3 rounds)
+   400 tokens: lstm 0.056, transformer 0.275 | transformer / lstm 5.0-5.1 (3 rounds)
+   800 tokens: lstm 0.125, transformer 0.752 | transformer / lstm 5.8-6.1 (3 rounds)
