@@ -1,0 +1,19 @@
+recall the first of 8 symbols after k distractors: seeds 0-9, 2000 updates; solved = accuracy above 0.99 (chance 0.125)
+  plain            k=  5 solved 10/10 | accuracy [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] | updates with gradient norm above 1: 101 of 20000
+  plain            k= 10 solved  3/10 | accuracy [0.26, 0.26, 1.0, 0.26, 0.27, 1.0, 0.24, 0.24, 0.89, 1.0] | updates with gradient norm above 1: 2873 of 20000
+  plain            k= 20 solved  8/10 | accuracy [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.25, 0.25, 1.0, 1.0] | updates with gradient norm above 1: 1212 of 20000
+  plain            k= 40 solved  1/10 | accuracy [0.12, 0.11, 0.13, 0.13, 0.13, 1.0, 0.88, 0.11, 0.12, 0.13] | updates with gradient norm above 1: 163 of 20000
+  plain            k= 80 solved  0/10 | accuracy [0.12, 0.13, 0.12, 0.12, 0.11, 0.13, 0.12, 0.12, 0.14, 0.14] | updates with gradient norm above 1: 0 of 20000
+  clip             k=  5 solved 10/10 | accuracy [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] | updates with gradient norm above 1: 93 of 20000
+  clip             k= 10 solved  4/10 | accuracy [0.26, 0.26, 1.0, 0.26, 0.27, 1.0, 0.24, 0.24, 1.0, 1.0] | updates with gradient norm above 1: 2868 of 20000
+  clip             k= 20 solved  8/10 | accuracy [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.24, 0.25, 1.0, 1.0] | updates with gradient norm above 1: 1336 of 20000
+  clip             k= 40 solved  1/10 | accuracy [0.12, 0.11, 0.13, 0.13, 0.13, 1.0, 0.88, 0.11, 0.12, 0.13] | updates with gradient norm above 1: 272 of 20000
+  clip             k= 80 solved  0/10 | accuracy [0.12, 0.13, 0.12, 0.12, 0.11, 0.13, 0.12, 0.12, 0.14, 0.14] | updates with gradient norm above 1: 0 of 20000
+  orthogonal-clip  k=  5 solved 10/10 | accuracy [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] | updates with gradient norm above 1: 47 of 20000
+  orthogonal-clip  k= 10 solved 10/10 | accuracy [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] | updates with gradient norm above 1: 215 of 20000
+  orthogonal-clip  k= 20 solved 10/10 | accuracy [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] | updates with gradient norm above 1: 408 of 20000
+  orthogonal-clip  k= 40 solved  9/10 | accuracy [0.25, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] | updates with gradient norm above 1: 1960 of 20000
+  orthogonal-clip  k= 80 solved  8/10 | accuracy [1.0, 1.0, 1.0, 1.0, 1.0, 0.25, 0.9, 1.0, 1.0, 1.0] | updates with gradient norm above 1: 6665 of 20000
+median relative gradient at the character k steps before the end, 652 Thai texts of 101+ characters
+  before training {1: 0.5, 5: 0.03, 10: 0.00072, 20: 5.6e-07, 50: 2.5e-16, 100: 0.0}
+  after training {1: 0.48, 5: 0.048, 10: 0.002, 20: 3.6e-06, 50: 2.9e-14, 100: 0.0}

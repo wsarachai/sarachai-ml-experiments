@@ -74,6 +74,7 @@ suffix (`xgboost-post/`, `catboost-post/`, `lightgbm-post/`).
 | `thai-chunking-for-rag` | [`thai-chunking-for-rag/`](thai-chunking-for-rag/) (own `requirements.txt`) | https://sarachai.com/blog/thai-chunking-for-rag |
 | `rag-security` | [`rag-security/`](rag-security/) (own `requirements.txt`) | https://sarachai.com/blog/rag-security |
 | `first-thai-lstm` | [`first-thai-lstm/`](first-thai-lstm/) (own `requirements.txt`) | https://sarachai.com/blog/first-thai-lstm |
+| `vanishing-gradient-rnn` | [`vanishing-gradient-rnn/`](vanishing-gradient-rnn/) (own `requirements.txt`) | https://sarachai.com/blog/vanishing-gradient-rnn |
 
 ## Conventions
 
