@@ -1,0 +1,4 @@
+torch==2.16.0
+scikit-learn==1.9.1
+pythainlp==5.4.1
+numpy==2.5.5

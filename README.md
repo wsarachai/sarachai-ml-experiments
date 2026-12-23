@@ -73,6 +73,7 @@ suffix (`xgboost-post/`, `catboost-post/`, `lightgbm-post/`).
 | `dense-hybrid-retrieval` | [`dense-hybrid-retrieval/`](dense-hybrid-retrieval/) (own `requirements.txt`) | https://sarachai.com/blog/dense-hybrid-retrieval |
 | `thai-chunking-for-rag` | [`thai-chunking-for-rag/`](thai-chunking-for-rag/) (own `requirements.txt`) | https://sarachai.com/blog/thai-chunking-for-rag |
 | `rag-security` | [`rag-security/`](rag-security/) (own `requirements.txt`) | https://sarachai.com/blog/rag-security |
+| `first-thai-lstm` | [`first-thai-lstm/`](first-thai-lstm/) (own `requirements.txt`) | https://sarachai.com/blog/first-thai-lstm |
 
 ## Conventions
 

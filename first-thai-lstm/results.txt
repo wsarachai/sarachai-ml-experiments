@@ -1,0 +1,10 @@
+seconds per batch of 64: normal [1.582, 1.59] flush denormals [0.232, 0.229] | packed sequence gives the same output: True
+train 21388, validation 2673, test 2676; labels {'pos': 4778, 'neu': 14561, 'neg': 6823, 'q': 575}
+characters per text: median 39, mean 90, longer than 200: 0.114
+most frequent label: accuracy 0.544, macro F1 0.176, 0 s
+   F1 per label {'pos': 0.0, 'neu': 0.705, 'neg': 0.0, 'q': 0.0}
+TF-IDF 1-4 characters + logistic regression: accuracy 0.717, macro F1 0.545, 36 s
+   F1 per label {'pos': 0.499, 'neu': 0.785, 'neg': 0.708, 'q': 0.189}
+LSTM chars: accuracy [0.667, 0.674, 0.676] mean 0.672 | macro F1 [0.531, 0.504, 0.521] mean 0.519 | best epoch [9, 6, 8] | 147332 parameters, vocabulary 740, 1068 s
+LSTM padding: accuracy [0.662, 0.668, 0.648] mean 0.659 | macro F1 [0.474, 0.473, 0.383] mean 0.443 | best epoch [10, 10, 9] | 147332 parameters, vocabulary 740, 1191 s
+LSTM words: accuracy [0.676, 0.696, 0.7] mean 0.691 | macro F1 [0.527, 0.558, 0.538] mean 0.541 | best epoch [5, 4, 3] | 1072836 parameters, vocabulary 15201, 341 s
