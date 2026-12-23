@@ -1,0 +1,25 @@
+lstm   macro F1: mean 0.525 sd 0.022 range 0.485-0.554 | [0.518, 0.525, 0.539, 0.554, 0.542, 0.485, 0.529, 0.492, 0.541, 0.529]
+lstm   accuracy: mean 0.680 sd 0.012 range 0.661-0.700 | [0.682, 0.663, 0.7, 0.679, 0.674, 0.684, 0.68, 0.682, 0.661, 0.692]
+lstm   best epochs [4, 8, 3, 6, 6, 2, 4, 2, 7, 3]
+gru128 macro F1: mean 0.551 sd 0.015 range 0.523-0.581 | [0.544, 0.56, 0.561, 0.552, 0.548, 0.581, 0.551, 0.539, 0.549, 0.523]
+gru128 accuracy: mean 0.681 sd 0.010 range 0.663-0.697 | [0.68, 0.677, 0.69, 0.679, 0.685, 0.697, 0.667, 0.663, 0.69, 0.684]
+gru128 best epochs [4, 6, 4, 4, 5, 5, 5, 6, 5, 4]
+gru152 macro F1: mean 0.545 sd 0.018 range 0.515-0.576 | [0.542, 0.571, 0.55, 0.515, 0.543, 0.549, 0.529, 0.531, 0.576, 0.547]
+gru152 accuracy: mean 0.685 sd 0.011 range 0.665-0.702 | [0.685, 0.678, 0.702, 0.686, 0.685, 0.673, 0.695, 0.665, 0.693, 0.689]
+gru152 best epochs [6, 7, 3, 3, 4, 4, 3, 6, 5, 3]
+gru128 - lstm macro F1: +0.0255, 95% interval over seeds +0.0076 to +0.0434; one GRU run beats one LSTM run in 85% of 100 pairs
+gru128 - lstm accuracy: +0.0016, 95% interval over seeds -0.0089 to +0.0121; one GRU run beats one LSTM run in 55% of 100 pairs
+gru128 - lstm accuracy, resampling the test texts (seeds fixed): 95% interval -0.0037 to +0.0066
+gru152 - lstm macro F1: +0.0200, 95% interval over seeds +0.0009 to +0.0390; one GRU run beats one LSTM run in 79% of 100 pairs
+gru152 - lstm accuracy: +0.0054, 95% interval over seeds -0.0053 to +0.0161; one GRU run beats one LSTM run in 67% of 100 pairs
+gru152 - lstm accuracy, resampling the test texts (seeds fixed): 95% interval +0.0005 to +0.0102
+texts per label in the test set: pos 478, neu 1457, neg 683, q 58
+lstm   F1 per label: pos 0.460 (sd 0.027), neu 0.753 (sd 0.014), neg 0.679 (sd 0.015), q 0.208 (sd 0.070)
+gru128 F1 per label: pos 0.488 (sd 0.011), neu 0.750 (sd 0.013), neg 0.684 (sd 0.011), q 0.281 (sd 0.049)
+gru152 F1 per label: pos 0.486 (sd 0.018), neu 0.754 (sd 0.012), neg 0.684 (sd 0.020), q 0.257 (sd 0.064)
+gru128 - lstm share of the macro F1 difference: pos 28%, neu -3%, neg 5%, q 71%
+gru152 - lstm share of the macro F1 difference: pos 32%, neu 1%, neg 6%, q 62%
+gru128 - lstm macro F1, resampling the test texts (seeds fixed): 95% interval +0.0153 to +0.0364
+gru128 - lstm macro F1, resampling the test texts and seeds: 95% interval +0.0060 to +0.0472
+gru152 - lstm macro F1, resampling the test texts (seeds fixed): 95% interval +0.0095 to +0.0303
+gru152 - lstm macro F1, resampling the test texts and seeds: 95% interval +0.0001 to +0.0431

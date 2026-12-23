@@ -1,0 +1,1 @@
+seconds per training step (median of 30, same batches): lstm 0.123, gru128 0.171, gru152 0.200
