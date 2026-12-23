@@ -1,0 +1,4 @@
+torch==2.16.0
+numpy==2.5.5
+pythainlp==5.4.1
+openthai2.0-nlp-core-lite==0.2.2

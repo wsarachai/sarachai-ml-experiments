@@ -1,0 +1,29 @@
+train: 2902 sentences, 62011 words, 254600 characters
+dev: 362 sentences, 7521 words, 30849 characters
+test: 363 sentences, 7683 words, 31353 characters
+test sentences whose source file is not in train: 27
+both: 208,577 weights, best epochs [21, 15, 23, 16, 23], training seconds [111, 477, 120, 89, 162], seconds to cut the test set 0.32
+left: 208,001 weights, best epochs [22, 16, 15, 10, 26], training seconds [150, 97, 90, 60, 143], seconds to cut the test set 0.36
+both-725: 207,425 weights, best epochs [15, 18, 25], training seconds [38, 50, 57], seconds to cut the test set 0.60
+both-1451: 208,193 weights, best epochs [18, 27, 21], training seconds [55, 82, 80], seconds to cut the test set 0.31
+never cut                characters 0.7865 | precision 0.2420 recall 0.0366 F1 0.0635 | found: words in train 0.0304, new words 0.1716 | F1 on new files 0.0626
+newmm                    characters 0.9461 | precision 0.7548 recall 0.6464 F1 0.6964 | found: words in train 0.6482, new words 0.6065 | F1 on new files 0.6685
+newmm, treebank words    characters 0.9721 | precision 0.8654 recall 0.8408 F1 0.8529 | found: words in train 0.8651, new words 0.3136 | F1 on new files 0.8571
+newmm, both word lists   characters 0.9474 | precision 0.7655 recall 0.6431 F1 0.6990 | found: words in train 0.6466, new words 0.5680 | F1 on new files 0.6766
+OpenThai long            characters 0.9724 | precision 0.8820 recall 0.8091 F1 0.8439 | found: words in train 0.8125, new words 0.7337 | F1 on new files 0.8904
+OpenThai short           characters 0.9834 | precision 0.9151 recall 0.8976 F1 0.9062 | found: words in train 0.9061, new words 0.7130 | F1 on new files 0.9305
+OpenThai minimal         characters 0.9724 | precision 0.8146 recall 0.8964 F1 0.8536 | found: words in train 0.9095, new words 0.6124 | F1 on new files 0.7702
+both                     characters 0.9776 | precision 0.8715 recall 0.8845 F1 0.8779 sd 0.0020 range 0.8755-0.8802 | found: words in train 0.8999, new words 0.5497 | F1 on new files 0.8720
+left                     characters 0.9734 | precision 0.8495 recall 0.8656 F1 0.8575 sd 0.0048 range 0.8499-0.8614 | found: words in train 0.8824, new words 0.5018 | F1 on new files 0.8441
+both-725                 characters 0.9686 | precision 0.8210 recall 0.8449 F1 0.8328 sd 0.0035 range 0.8304-0.8368 | found: words in train 0.8616, new words 0.4813 | F1 on new files 0.8125
+both-1451                characters 0.9741 | precision 0.8504 recall 0.8695 F1 0.8598 sd 0.0033 range 0.8569-0.8634 | found: words in train 0.8846, new words 0.5404 | F1 on new files 0.8356
+new words in the test set: 338
+newmm                    words missed, mean per run: joined 2552, pieces 145, across 20
+newmm, treebank words    words missed, mean per run: joined 1006, pieces 201, across 16
+OpenThai short           words missed, mean per run: joined 634, pieces 153, across 0
+both                     words missed, mean per run: joined 533, pieces 331, across 23
+both - left F1: +0.0204, resampling test sentences: 95% interval +0.0147 to +0.0264
+both - newmm F1: +0.1815, resampling test sentences: 95% interval +0.1630 to +0.2000
+both - newmm, treebank words F1: +0.0250, resampling test sentences: 95% interval +0.0118 to +0.0372
+both - OpenThai short F1: -0.0283, resampling test sentences: 95% interval -0.0380 to -0.0192
+both - both-1451 F1: +0.0181, resampling test sentences: 95% interval +0.0133 to +0.0228

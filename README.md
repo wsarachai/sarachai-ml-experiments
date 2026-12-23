@@ -77,6 +77,7 @@ suffix (`xgboost-post/`, `catboost-post/`, `lightgbm-post/`).
 | `vanishing-gradient-rnn` | [`vanishing-gradient-rnn/`](vanishing-gradient-rnn/) (own `requirements.txt`) | https://sarachai.com/blog/vanishing-gradient-rnn |
 | `lstm-gates` | [`lstm-gates/`](lstm-gates/) (own `requirements.txt`) | https://sarachai.com/blog/lstm-gates |
 | `lstm-vs-gru` | [`lstm-vs-gru/`](lstm-vs-gru/) (own `requirements.txt`) | https://sarachai.com/blog/lstm-vs-gru |
+| `thai-word-segmentation-bilstm` | [`thai-word-segmentation-bilstm/`](thai-word-segmentation-bilstm/) (own `requirements.txt`) | https://sarachai.com/blog/thai-word-segmentation-bilstm |
 
 ## Conventions
 
